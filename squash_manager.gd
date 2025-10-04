@@ -34,6 +34,7 @@ func _process(delta: float) -> void:
 	if on_floor and not was_on_floor:
 		_trigger_squash()
 		$HitHurt.play()
+		$CPUParticles2D.restart()
 	
 	# --- Timer for returning to normal ---
 	if effect_timer > 0.0:

@@ -44,6 +44,7 @@ pivot_offset = Vector2(20, 20)
 color = Color(0.114897, 0.114897, 0.114897, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Floor"]
+visible = false
 shape = SubResource("RectangleShape2D_glv2v")
 
 [node name="Obstacle" parent="." instance=ExtResource("3_r0du0")]

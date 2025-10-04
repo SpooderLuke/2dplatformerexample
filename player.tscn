@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://mtliwc6asv"]
+[gd_scene load_steps=10 format=3 uid="uid://mtliwc6asv"]
 
 [ext_resource type="Script" uid="uid://kt4uxpyamqex" path="res://PlayerController.gd" id="1_onrkg"]
 [ext_resource type="Script" uid="uid://bq7ftrln0sff5" path="res://squash_manager.gd" id="2_hqtel"]
@@ -6,6 +6,11 @@
 [ext_resource type="Script" uid="uid://d1loggl0dd2nv" path="res://VelocityComponent.gd" id="3_i3pqv"]
 [ext_resource type="AudioStream" uid="uid://12imuuv3j070" path="res://hitHurt.wav" id="4_2hs0m"]
 [ext_resource type="AudioStream" uid="uid://cssh0tsay0r5q" path="res://jump.wav" id="5_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://cgad6ha6tb712" path="res://Circle.png" id="6_1jxqw"]
+
+[sub_resource type="Curve" id="Curve_dw050"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.215909, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hqtel"]
 radius = 90.0
@@ -30,6 +35,23 @@ stream = ExtResource("4_2hs0m")
 
 [node name="Jump" type="AudioStreamPlayer" parent="SquashManager"]
 stream = ExtResource("5_1jxqw")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="SquashManager"]
+emitting = false
+amount = 20
+texture = ExtResource("6_1jxqw")
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.8
+direction = Vector2(0, -1)
+spread = 90.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 481.7
+scale_amount_min = 0.25
+scale_amount_max = 0.25
+scale_amount_curve = SubResource("Curve_dw050")
+color = Color(0.114897, 0.114897, 0.114897, 1)
 
 [node name="Hitbox" type="CollisionShape2D" parent="."]
 position = Vector2(0, 20)

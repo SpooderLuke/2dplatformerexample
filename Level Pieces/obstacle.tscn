@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://dowy00q7wk1bi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glv2v"]
+size = Vector2(40, 40)
+
+[node name="Obstacle" type="StaticBody2D"]
+scale = Vector2(5, 5)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+pivot_offset = Vector2(20, 20)
+color = Color(0.114897, 0.114897, 0.114897, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_glv2v")

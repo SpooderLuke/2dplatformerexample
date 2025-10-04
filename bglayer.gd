@@ -1,4 +1,4 @@
 extends Node2D
 @export var followMod = 0.5
 func _process(delta: float) -> void:
-	global_position = get_viewport().get_screen_transform().origin * followMod
+	position = get_viewport().get_camera_2d().get_screen_center_position() * followMod

@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://bo0msuef1h4lh"]
+[gd_scene load_steps=5 format=3 uid="uid://bo0msuef1h4lh"]
 
 [ext_resource type="PackedScene" uid="uid://mtliwc6asv" path="res://player.tscn" id="1_glv2v"]
 [ext_resource type="PackedScene" uid="uid://cnq6nnjqqk78x" path="res://bg.tscn" id="2_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://dowy00q7wk1bi" path="res://Level Pieces/obstacle.tscn" id="3_r0du0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_glv2v"]
 size = Vector2(40, 40)
@@ -9,22 +10,30 @@ size = Vector2(40, 40)
 [node name="Node2D" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("1_glv2v")]
-position = Vector2(4, 427)
+position = Vector2(-7827, 355)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position = Vector2(-4, -427)
 zoom = Vector2(0.4, 0.4)
+limit_left = -9685
+limit_top = -10000
+limit_right = 9575
+limit_bottom = 1000
+limit_smoothed = true
 position_smoothing_enabled = true
 drag_vertical_enabled = true
+drag_vertical_offset = 1.0
 drag_bottom_margin = 0.05
+editor_draw_limits = true
 editor_draw_drag_margin = true
 
 [node name="Level" parent="." instance=ExtResource("2_uu6xs")]
 modulate = Color(1, 0.435294, 1, 1)
+position = Vector2(197, 1096)
 
 [node name="Floor" type="StaticBody2D" parent="Level"]
-position = Vector2(-71, 759)
-scale = Vector2(78.7159, 2.35939)
+position = Vector2(-268, -337)
+scale = Vector2(484.956, 2.35939)
 
 [node name="ColorRect" type="ColorRect" parent="Level/Floor"]
 offset_left = -20.0
@@ -36,3 +45,6 @@ color = Color(0.114897, 0.114897, 0.114897, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Floor"]
 shape = SubResource("RectangleShape2D_glv2v")
+
+[node name="Obstacle" parent="." instance=ExtResource("3_r0du0")]
+position = Vector2(-7345, 265)

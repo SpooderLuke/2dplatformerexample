@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var gravity :=  300.0
 @export var max_jumps := 2
 var jumps = 2
+var canJump = true
 var acceleration : float = 100
 var decceleration : float = 10
 
@@ -22,7 +23,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 		jumps = max_jumps
-	if Input.is_action_just_pressed("jump") and jumps > 0:
+	canJump = jumps > 0
+	if Input.is_action_just_pressed("jump") and canJump:
 		velocity.y = -3000.0
 		jumps -= 1
 	
